@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E1128">
+<title>See the sofa in your room (concept demo)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Figtree:wght@400;500;600&display=swap">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+<style>
+  :root {
+    --ivory: #F8F3E9;
+    --ivory-deep: #ECE3D3;
+    --plum: #2E1128;
+    --plum-mid: #5A2A4C;
+    --plum-soft: #7C5B72;
+    --line: #D9CCBB;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; grid-template-rows: auto minmax(360px, 1fr) auto;
+    background: var(--ivory); color: var(--plum);
+    font: 400 16px/1.5 Figtree, system-ui, sans-serif;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: max(14px, env(safe-area-inset-top)) 20px 14px;
+    background: var(--plum); color: var(--ivory);
+  }
+  header p { font-family: "Gilda Display", Georgia, serif; font-size: 19px; line-height: 1.2; }
+  .tag {
+    flex: none; padding: 5px 12px; border: 1px solid #B99BAF; border-radius: 99px;
+    font-size: 13px; font-weight: 500;
+  }
+  model-viewer {
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse 75% 60% at 50% 55%, #FFFDF8, var(--ivory-deep));
+    --progress-bar-color: var(--plum-mid);
+    --poster-color: transparent;
+  }
+  .swatches {
+    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 6px; border: 0;
+    background: rgb(255 253 248 / .94); border-radius: 99px;
+    box-shadow: 0 2px 14px rgb(46 17 40 / .14);
+  }
+  .swatches button {
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px;
+    border: 0; border-radius: 99px; background: none; color: var(--plum);
+    font: 500 14px/1 Figtree, system-ui, sans-serif; white-space: nowrap; cursor: pointer;
+  }
+  .swatches i { width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(46 17 40 / .2); }
+  .swatches button[aria-pressed="true"] { background: var(--plum); color: var(--ivory); }
+  .swatches button[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--ivory); }
+  model-viewer[ar-status="session-started"] .swatches, model-viewer[ar-status="object-placed"] .swatches { bottom: 90px; }
+  .panel {
+    display: grid; gap: 14px;
+    padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+  h1 { font: 400 28px/1.15 "Gilda Display", Georgia, serif; text-wrap: balance; }
+  .size { color: var(--plum-soft); margin-top: 4px; }
+  .ar {
+    width: 100%; min-height: 54px; border: 0; border-radius: 6px;
+    background: var(--plum-mid); color: var(--ivory);
+    font: 600 17px/1 Figtree, system-ui, sans-serif; cursor: pointer;
+  }
+  .ar:hover { background: var(--plum); }
+  .ar + .note { margin-top: 10px; }
+  .note { font-size: 14px; color: var(--plum-soft); }
+  button:focus-visible { outline: 3px solid #B07A9E; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 400px) {
+    .swatches button { padding: 0 10px 0 6px; gap: 6px; font-size: 13px; }
+    .swatches i { width: 24px; height: 24px; }
+  }
+  @media (min-width: 800px) {
+    header { padding-inline: 40px; }
+    .panel { grid-template-columns: 1fr minmax(280px, 380px); align-items: center; gap: 8px 40px; padding: 24px 40px; }
+    h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p>See it in your room</p>
+  <span class="tag">Concept demo</span>
+</header>
+
+<model-viewer id="viewer"
+  src="sofa.glb"
+  variant-name="Deep Plum"
+  alt="3D model of a two-seat velvet sofa with slim black legs and two throw pillows"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+  camera-controls touch-action="pan-y"
+  camera-orbit="-28deg 76deg 3.9m" min-camera-orbit="auto 20deg 2m" max-camera-orbit="auto 88deg 7m"
+  field-of-view="32deg" interaction-prompt="none"
+  environment-image="neutral" tone-mapping="neutral" exposure="1.05"
+  shadow-intensity="1.1" shadow-softness=".8">
+  <!-- hides the default AR icon; the large button below is used instead -->
+  <span slot="ar-button" hidden></span>
+  <div class="swatches" role="group" aria-label="Fabric color">
+    <button type="button" aria-pressed="true" data-variant="Deep Plum" style="--c:#3D1D33"><i></i>Plum</button>
+    <button type="button" aria-pressed="false" data-variant="Moss Green" style="--c:#4B573F"><i></i>Moss</button>
+    <button type="button" aria-pressed="false" data-variant="Warm Ivory" style="--c:#E3D8C6"><i></i>Ivory</button>
+  </div>
+</model-viewer>
+
+<section class="panel">
+  <div>
+    <h1>Two-seat velvet sofa</h1>
+    <p class="size">210 cm wide, 95 cm deep, 80 cm high</p>
+  </div>
+  <div>
+    <button class="ar" id="ar" type="button" hidden>View in your room</button>
+    <p class="note" id="note" role="status">Loading the sofa…</p>
+  </div>
+</section>
+
+<script type="module">
+  const viewer = document.getElementById('viewer');
+  const arButton = document.getElementById('ar');
+  const note = document.getElementById('note');
+  const buttons = [...document.querySelectorAll('[data-variant]')];
+  const android = /android/i.test(navigator.userAgent);
+
+  // Android phones without in-browser AR hand the file to Google's Scene Viewer, which always
+  // shows a file's first color. Those phones get one file per color, so AR shows the chosen one.
+  let filePerColor = false;
+  if (android) {
+    const webxr = await navigator.xr?.isSessionSupported('immersive-ar').catch(() => false);
+    filePerColor = !webxr;
+  }
+
+  // Narrow screens need the camera further back to fit the whole sofa.
+  if (matchMedia('(max-width: 799px)').matches) {
+    viewer.cameraOrbit = '-28deg 76deg 5m';
+    viewer.jumpCameraToGoal?.();
+  }
+
+  function choose(name) {
+    if (filePerColor) viewer.src = `sofa-${name.toLowerCase().replace(' ', '-')}.glb`;
+    else viewer.variantName = name;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === name)));
+  }
+  buttons.forEach(b => {
+    b.addEventListener('click', () => choose(b.dataset.variant));
+    b.addEventListener('beforexrselect', e => e.preventDefault()); // a color tap in AR must not move the sofa
+  });
+  if (filePerColor) choose('Deep Plum');
+
+  function ready() {
+    arButton.hidden = !viewer.canActivateAR;
+    note.textContent = viewer.canActivateAR
+      ? 'Point your phone at the floor and move it slowly. The sofa appears at its true size.'
+      : 'Drag to turn the sofa. To place it in your room, open this page on your phone.';
+  }
+  if (viewer.loaded) ready();
+  viewer.addEventListener('load', ready);
+  viewer.addEventListener('error', () => { note.textContent = 'The sofa could not load. Check your connection and refresh the page.'; });
+  arButton.addEventListener('click', () => viewer.activateAR());
+  viewer.addEventListener('ar-status', e => {
+    if (e.detail.status === 'failed') note.textContent = 'AR could not start. Allow camera access, then tap the button again.';
+  });
+</script>
+</body>
+</html>
